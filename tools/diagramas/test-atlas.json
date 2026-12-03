@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Atlas de Base de Datos - Ejemplo Completo",
+    "subtitle": "Tablas, columnas y relaciones FK en comercio electrónico",
+    "output": "test-atlas.html",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/240545-web/Practicas_BDN_240545.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "test-local"
+    }
+  },
+  "stages": [
+    {
+      "label": "Etapa 1: Tablas base"
+    },
+    {
+      "label": "Etapa 2: Relaciones"
+    },
+    {
+      "label": "Etapa 3: Resumen"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tb_products",
+      "type": "database",
+      "label": "tb_products",
+      "sublabel": "Productos",
+      "stage": 0,
+      "row": 0,
+      "sources": [
+        {
+          "path": "Practica03/backups/Untitled-1.sql",
+          "line": 86,
+          "end_line": 107
+        }
+      ],
+      "columnCount": 12,
+      "recordCount": 2500
+    },
+    {
+      "id": "tb_users",
+      "type": "database",
+      "label": "tb_users",
+      "sublabel": "Usuarios",
+      "stage": 0,
+      "row": 1,
+      "sources": [
+        {
+          "path": "Practica03/backups/Untitled-1.sql",
+          "line": 70,
+          "end_line": 81
+        }
+      ],
+      "columnCount": 15,
+      "recordCount": 1200
+    },
+    {
+      "id": "tb_categories",
+      "type": "database",
+      "label": "tb_categories",
+      "sublabel": "Categorías",
+      "stage": 0,
+      "row": 2,
+      "sources": [
+        {
+          "path": "Practica03/backups/Untitled-1.sql",
+          "line": 42,
+          "end_line": 51
+        }
+      ],
+      "columnCount": 8,
+      "recordCount": 350
+    },
+    {
+      "id": "tb_orders",
+      "type": "database",
+      "label": "tb_orders",
+      "sublabel": "Pedidos",
+      "stage": 1,
+      "row": 0,
+      "sources": [
+        {
+          "path": "Practica03/scripts/create_tables.sql",
+          "line": 15,
+          "end_line": 31
+        }
+      ],
+      "columnCount": 20,
+      "recordCount": 8900
+    },
+    {
+      "id": "tb_order_items",
+      "type": "database",
+      "label": "tb_order_items",
+      "sublabel": "Artículos orden",
+      "stage": 1,
+      "row": 1,
+      "sources": [
+        {
+          "path": "Practica03/scripts/Create_order_tables.sql",
+          "line": 38,
+          "end_line": 63
+        }
+      ],
+      "columnCount": 10,
+      "recordCount": 28000
+    },
+    {
+      "id": "tb_payments",
+      "type": "database",
+      "label": "tb_payments",
+      "sublabel": "Pagos",
+      "stage": 2,
+      "row": 0,
+      "sources": [
+        {
+          "path": "Practica03/scripts/create_tables.sql",
+          "line": 71,
+          "end_line": 88
+        }
+      ],
+      "columnCount": 11,
+      "recordCount": 8900
+    },
+    {
+      "id": "tb_seller_orders",
+      "type": "database",
+      "label": "tb_seller_orders",
+      "sublabel": "Órdenes proveedor",
+      "stage": 0,
+      "row": 3,
+      "sources": [
+        {
+          "path": "Practica03/scripts/Create_order_tables.sql",
+          "line": 10,
+          "end_line": 31
+        }
+      ],
+      "columnCount": 14,
+      "recordCount": 5200
+    }
+  ],
+  "flows": [
+    {
+      "from": "tb_products",
+      "to": "tb_categories",
+      "label": "category_id",
+      "classification": "FK · SET NULL",
+      "route": "straight",
+      "variant": "default",
+      "emphasis": "relación estándar"
+    },
+    {
+      "from": "tb_users",
+      "to": "tb_orders",
+      "label": "user_ID",
+      "classification": "FK · CASCADE",
+      "route": "straight",
+      "variant": "emphasis",
+      "emphasis": "eliminación en cascada"
+    },
+    {
+      "from": "tb_orders",
+      "to": "tb_order_items",
+      "label": "order_ID",
+      "classification": "FK · CASCADE",
+      "route": "straight",
+      "variant": "emphasis",
+      "emphasis": "items por pedido"
+    },
+    {
+      "from": "tb_orders",
+      "to": "tb_payments",
+      "label": "order_ID",
+      "classification": "FK · CASCADE",
+      "route": "straight",
+      "variant": "emphasis",
+      "emphasis": "pagos por pedido"
+    },
+    {
+      "from": "tb_seller_orders",
+      "to": "tb_order_items",
+      "label": "seller_order_ID",
+      "classification": "FK · CASCADE",
+      "route": "dashed",
+      "variant": "default",
+      "emphasis": "órdenes proveedor → items"
+    },
+    {
+      "from": "tb_products",
+      "to": "tb_order_items",
+      "label": "product_id",
+      "classification": "FK · RESTRICT",
+      "route": "curved",
+      "variant": "default",
+      "emphasis": "productos en items"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Detalle de esquemas",
+      "items": [
+        "tb_products: 12 columnas, 2,500 registros",
+        "tb_users: 15 columnas, 1,200 registros", 
+        "tb_orders: 20 columnas, 8,900 registros",
+        "tb_order_items: 10 columnas, 28,000 registros",
+        "Relaciones FK activas: 6 conexiones principales"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Integridad referencial",
+      "items": [
+        "CASCADE en 4 relaciones",
+        "SET NULL en 1 relación",
+        "RESTRICT en 1 relación",
+        "Total de flujo de datos: bidireccional"
+      ]
+    }
+  ]
+}
