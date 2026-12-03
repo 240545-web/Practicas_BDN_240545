@@ -1,8 +1,8 @@
 {
   "fecha": "2026-12-02",
-  "host": "179.236.231.145",
+  "host": "192.0.2.10",
   "ruta": "/srv/Practica04",
-  "usuario_copia": "joseluis",
+  "usuario_copia": "usuario_demo",
   "origen_commit": "7f524bb971ec05d69fcb885a2e16917da21b23aa",
   "archivos_sha256": {
     ".env.example": "1063ce6b5497a7fd1a24b685acb524e086cfe73caa92485081d046c2d638ac49",
@@ -18,5 +18,6 @@
     "handlers/search.go": "6702c4cbaca558db0e09965b5965b0cd9efd3f21febdbf64acb012c34b359fdf"
   },
   "verificacion_remota": "11 archivos cotejados mediante SHA-256 tras el cambio de nombre",
-  "estado": "Archivos copiados; API sin iniciar ni publicar por HTTP"
+  "estado": "Archivos copiados; API sin iniciar ni publicar por HTTP",
+  "datos_acceso": "Ejemplos ficticios; solicitar acceso real por un canal privado"
 }

@@ -4,14 +4,16 @@ El 2 de diciembre de 2026 se copió la carpeta `api/` de la rama `Manual_VPS_BDs
 
 ## Ubicación y acceso
 
-- Servidor: `179.236.231.145`.
+La IP, el usuario y el grupo mostrados son ejemplos ficticios para documentación; no sirven para acceder al servidor real.
+
+- Servidor: `192.0.2.10`.
 - Ruta actual: `/srv/Practica04` (antes `/srv/Ecommers_API`).
-- Propietario y grupo: `joseluis:joseluis`; permisos del directorio: `2750`.
-- La carpeta se administró mediante `sudo` y los archivos se subieron mediante SFTP como `joseluis`.
-- El acceso de otros integrantes aún no se ha configurado.
+- Propietario y grupo: `usuario_demo:grupo_demo`; permisos del directorio: `2770`.
+- La carpeta se administró mediante `sudo` y los archivos se subieron mediante SFTP como `usuario_demo`.
+- El acceso del equipo se gestiona mediante un grupo compartido y permisos heredados.
 
 ```sh
-ssh joseluis@179.236.231.145
+ssh usuario_demo@192.0.2.10
 cd /srv/Practica04
 ls -la
 ```
