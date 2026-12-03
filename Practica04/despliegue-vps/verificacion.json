@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-12-02",
+  "host": "179.236.231.145",
+  "ruta": "/srv/Practica04",
+  "usuario_copia": "joseluis",
+  "origen_commit": "7f524bb971ec05d69fcb885a2e16917da21b23aa",
+  "archivos_sha256": {
+    ".env.example": "1063ce6b5497a7fd1a24b685acb524e086cfe73caa92485081d046c2d638ac49",
+    "go.mod": "78dcdb1c0e154eb23fb340bce927a5e068d3858d8a11276a8a84c6347382e05a",
+    "go.sum": "5c8974b0aa4ec65bc30be83130a03e956fbb7ba67d995c2deb8b8eef1d80253b",
+    "main.go": "5d08e2c65463db6b52a683ec852dab7bacccfce768e96f4164734557e8770512",
+    "README.md": "06d716becf2b6ad68d1bcc020788c906906470993a0314c824e2f0535c3f9404",
+    "db/memory.go": "89a4ccde1c9ea8b54c6629ec7ad34c96696841e82dd183843f7fe13c3e3e897d",
+    "db/mysql.go": "24bbd384cbc3a396e82b8f283a0875530098a9fca462324e940103c41653dfdc",
+    "db/vector.go": "8ce6168d04f5749d65222e303643cab70cabb1cc439891783d8e473a69521253",
+    "handlers/products.go": "32f220a7fa2ca0aeaed2e5d34fa83395e3c15a9d29e6b8ab26b26156efef4c20",
+    "handlers/recommendations.go": "310e7a7f105656840552499da7bd69843be39944e25741e046980c343e98785f",
+    "handlers/search.go": "6702c4cbaca558db0e09965b5965b0cd9efd3f21febdbf64acb012c34b359fdf"
+  },
+  "verificacion_remota": "11 archivos cotejados mediante SHA-256 tras el cambio de nombre",
+  "estado": "Archivos copiados; API sin iniciar ni publicar por HTTP"
+}
