@@ -14,3 +14,8 @@ Periodo: Septiembre - Diciembre 2026
 
 [Ver diccionario de datos](https://240545-web.github.io/Practicas_BDN_240545/Practica04/diccionario_datos.html)
 
+## Congreso Next 2026
+
+[Ver Línea del Tiempo Congreso Next](https://240545-web.github.io/Practicas_BDN_240545/Congreso-Next/index.html)
+
+[Ver Diccionario Congreso Next](https://240545-web.github.io/Practicas_BDN_240545/Congreso-Next/diccionario_datos.html)
