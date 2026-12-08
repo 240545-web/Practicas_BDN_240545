@@ -1,0 +1,2384 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "bd_comercio — mapa relacional físico",
+    "locale": "es",
+    "output": "Practica04/archify/mapa_relacional.html",
+    "quality_profile": "standard",
+    "subtitle": "44 tablas del esquema db_test_240545_actualizada"
+  },
+  "entities": [
+    {
+      "id": "legado_tb_carts",
+      "label": "legado_tb_carts",
+      "tag": "Legado",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_categories",
+      "label": "legado_tb_categories",
+      "tag": "Legado",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(150)",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        },
+        {
+          "name": "deleted_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_logs",
+      "label": "legado_tb_logs",
+      "tag": "Legado",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "table_name",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "operation",
+          "type": "enum('Create','Read','Update','Delete')"
+        },
+        {
+          "name": "db_user",
+          "type": "varchar(80)"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "operation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "operation_status",
+          "type": "bit(1)"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_order_items",
+      "label": "legado_tb_order_items",
+      "tag": "Legado",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "seller_order_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "provider_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "product_name",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned"
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_orders",
+      "label": "legado_tb_orders",
+      "tag": "Legado",
+      "row": 4,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "key",
+          "type": "varchar(40)",
+          "key": "uk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int"
+        },
+        {
+          "name": "total_products",
+          "type": "int unsigned"
+        },
+        {
+          "name": "total_cost",
+          "type": "decimal(10,3)"
+        },
+        {
+          "name": "status_string",
+          "type": "varchar(50)"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_payments",
+      "label": "legado_tb_payments",
+      "tag": "Legado",
+      "row": 5,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "payment_method_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(10,2)"
+        },
+        {
+          "name": "payment_status",
+          "type": "enum('Pending','Completed','Failed','Refunded')"
+        },
+        {
+          "name": "transaction_reference",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "payment_date",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_people",
+      "label": "legado_tb_people",
+      "tag": "Legado",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "person_ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "key": "uk"
+        },
+        {
+          "name": "courtesy_title",
+          "type": "varchar(15)"
+        },
+        {
+          "name": "given_names",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "family_names",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "birth_date",
+          "type": "date"
+        },
+        {
+          "name": "gender_ID",
+          "type": "tinyint unsigned"
+        },
+        {
+          "name": "country_code",
+          "type": "char(2)"
+        },
+        {
+          "name": "postal_code",
+          "type": "varchar(10)"
+        },
+        {
+          "name": "phone",
+          "type": "varchar(20)"
+        },
+        {
+          "name": "nationality",
+          "type": "varchar(50)"
+        },
+        {
+          "name": "occupation",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "created_at",
+          "type": "datetime"
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime"
+        },
+        {
+          "name": "deleted_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_products",
+      "label": "legado_tb_products",
+      "tag": "Legado",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "SKU",
+          "type": "varchar(50)",
+          "key": "uk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(250)"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "category_id",
+          "type": "int unsigned"
+        },
+        {
+          "name": "current_price",
+          "type": "decimal(10,2)"
+        },
+        {
+          "name": "current_stock",
+          "type": "int unsigned"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        },
+        {
+          "name": "deleted_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_products_categories",
+      "label": "legado_tb_products_categories",
+      "tag": "Legado",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "category_ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_products_staging",
+      "label": "legado_tb_products_staging",
+      "tag": "Legado",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "nombre",
+          "type": "varchar(250)"
+        },
+        {
+          "name": "categoria",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "marca",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "precio",
+          "type": "decimal(10,2)"
+        },
+        {
+          "name": "stock",
+          "type": "int"
+        },
+        {
+          "name": "descripcion",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_seller_orders",
+      "label": "legado_tb_seller_orders",
+      "tag": "Legado",
+      "row": 4,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "key",
+          "type": "varchar(40)",
+          "key": "uk"
+        },
+        {
+          "name": "seller_ID",
+          "type": "int"
+        },
+        {
+          "name": "buyer_ID",
+          "type": "int"
+        },
+        {
+          "name": "status_string",
+          "type": "varchar(50)"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "total_items",
+          "type": "int unsigned"
+        },
+        {
+          "name": "total_amount",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tb_users",
+      "label": "legado_tb_users",
+      "tag": "Legado",
+      "row": 5,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "email",
+          "type": "varchar(80)",
+          "key": "uk"
+        },
+        {
+          "name": "nickname",
+          "type": "varchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "password",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        },
+        {
+          "name": "last_login",
+          "type": "datetime"
+        },
+        {
+          "name": "deleted_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tbc_payment_methods",
+      "label": "legado_tbc_payment_methods",
+      "tag": "Legado",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tbd_order_details",
+      "label": "legado_tbd_order_details",
+      "tag": "Legado",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned"
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(10,2)"
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(10,2)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tbd_shopping_cart",
+      "label": "legado_tbd_shopping_cart",
+      "tag": "Legado",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int"
+        },
+        {
+          "name": "offer_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tbd_users_offer_products",
+      "label": "legado_tbd_users_offer_products",
+      "tag": "Legado",
+      "row": 3,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned"
+        },
+        {
+          "name": "available_stock",
+          "type": "int unsigned"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "available_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "legado_tbd_users_wishlist_products",
+      "label": "legado_tbd_users_wishlist_products",
+      "tag": "Legado",
+      "row": 4,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ],
+      "width": 340
+    },
+    {
+      "id": "legado_tbd_wishlist",
+      "label": "legado_tbd_wishlist",
+      "tag": "Legado",
+      "row": 5,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "key": "uk"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "key": "uk"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_buyer_orders",
+      "label": "tb_buyer_orders",
+      "tag": "Pedidos",
+      "row": 0,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "seller_ID",
+          "type": "int",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "shipping_cost",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "fulfillment_status",
+          "type": "enum('Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        },
+        {
+          "name": "order_ID",
+          "type": "bigint unsigned",
+          "references": "tb_orders.ID",
+          "key": "fk"
+        }
+      ]
+    },
+    {
+      "id": "tb_carts",
+      "label": "tb_carts",
+      "tag": "Carrito",
+      "row": 0,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "references": "tb_users.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_logs",
+      "label": "tb_logs",
+      "tag": "Auditoría",
+      "row": 0,
+      "col": 6,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "table_affected",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "operation",
+          "type": "varchar(20)"
+        },
+        {
+          "name": "db_user",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "operation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "status",
+          "type": "tinyint"
+        },
+        {
+          "name": "roles_activos",
+          "type": "text"
+        },
+        {
+          "name": "cuenta_sesion",
+          "type": "varchar(288)"
+        },
+        {
+          "name": "origen_roles",
+          "type": "varchar(32)"
+        }
+      ]
+    },
+    {
+      "id": "tb_order_cancellations",
+      "label": "tb_order_cancellations",
+      "tag": "Pedidos",
+      "row": 1,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": [
+            "pk",
+            "uk"
+          ]
+        },
+        {
+          "name": "seller_order_ID",
+          "type": "int unsigned",
+          "references": "tb_buyer_orders.ID",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "cancellation_status",
+          "type": "enum('Requested','Approved','Rejected','Completed')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_orders",
+      "label": "tb_orders",
+      "tag": "Pedidos",
+      "row": 2,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "buyer_ID",
+          "type": "int",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "address_ID",
+          "type": "bigint unsigned",
+          "references": "tb_user_addresses.ID",
+          "key": "fk"
+        },
+        {
+          "name": "order_code",
+          "type": "varchar(50)",
+          "key": "uk"
+        },
+        {
+          "name": "currency",
+          "type": "char(3)"
+        },
+        {
+          "name": "order_status",
+          "type": "enum('Pending','Paid','Preparing','Sent','Delivered','Canceled','Returned')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_payment_transaction",
+      "label": "tb_payment_transaction",
+      "tag": "Pagos",
+      "row": 0,
+      "col": 7,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "payment_ID",
+          "type": "bigint unsigned",
+          "references": "tb_payments.ID",
+          "key": "fk"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)",
+          "key": "uk"
+        },
+        {
+          "name": "transaction_ref",
+          "type": "varchar(150)",
+          "key": "uk"
+        },
+        {
+          "name": "transaction_type",
+          "type": "enum('Authorization','Capture','Refund','Void')"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "transaction_status",
+          "type": "enum('Pending','Success','Failed')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_payments",
+      "label": "tb_payments",
+      "tag": "Pagos",
+      "row": 1,
+      "col": 7,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "order_ID",
+          "type": "bigint unsigned",
+          "references": "tb_orders.ID",
+          "key": "fk"
+        },
+        {
+          "name": "user_payment_method_ID",
+          "type": "bigint unsigned",
+          "references": "tbd_user_payment_methods.ID",
+          "key": "fk"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "currency",
+          "type": "char(3)"
+        },
+        {
+          "name": "payment_status",
+          "type": "enum('Pending','Authorized','Paid','Failed','Refunded')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_people",
+      "label": "tb_people",
+      "tag": "Identidad",
+      "row": 0,
+      "col": 8,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "user_id",
+          "type": "int",
+          "references": "tb_users.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "first_name",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "last_name",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "second_last_name",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "birth_date",
+          "type": "date"
+        },
+        {
+          "name": "gender",
+          "type": "varchar(30)"
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)"
+        },
+        {
+          "name": "nationality",
+          "type": "varchar(80)"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_products",
+      "label": "tb_products",
+      "tag": "Catálogo",
+      "row": 0,
+      "col": 9,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "SKU",
+          "type": "varchar(50)",
+          "key": "uk"
+        },
+        {
+          "name": "nombre_producto",
+          "type": "varchar(250)"
+        },
+        {
+          "name": "descripcion",
+          "type": "text"
+        },
+        {
+          "name": "current_price",
+          "type": "decimal(10,2)"
+        },
+        {
+          "name": "current_stock",
+          "type": "int"
+        },
+        {
+          "name": "status",
+          "type": "tinyint"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_refunds",
+      "label": "tb_refunds",
+      "tag": "Pagos",
+      "row": 2,
+      "col": 7,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "payment_ID",
+          "type": "bigint unsigned",
+          "references": "tb_payments.ID",
+          "key": "fk"
+        },
+        {
+          "name": "return_ID",
+          "type": "bigint unsigned",
+          "references": "tb_returns.ID",
+          "key": "fk"
+        },
+        {
+          "name": "cancellation_ID",
+          "type": "bigint unsigned",
+          "references": "tb_order_cancellations.ID",
+          "key": "fk"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "reason",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "refund_status",
+          "type": "enum('Pending','Approved','Paid','Rejected')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_returns",
+      "label": "tb_returns",
+      "tag": "Pedidos",
+      "row": 3,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": [
+            "pk",
+            "uk"
+          ]
+        },
+        {
+          "name": "seller_order_ID",
+          "type": "int unsigned",
+          "references": "tb_buyer_orders.ID",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "return_status",
+          "type": "enum('Requested','Approved','Rejected','Received','Completed')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_shipments",
+      "label": "tb_shipments",
+      "tag": "Pedidos",
+      "row": 4,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "seller_order_ID",
+          "type": "int unsigned",
+          "references": "tb_buyer_orders.ID",
+          "key": "fk"
+        },
+        {
+          "name": "address_ID",
+          "type": "bigint unsigned",
+          "references": "tb_user_addresses.ID",
+          "key": "fk"
+        },
+        {
+          "name": "carrier",
+          "type": "varchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "tracking_number",
+          "type": "varchar(150)",
+          "key": "uk"
+        },
+        {
+          "name": "shipment_status",
+          "type": "enum('Pending','Preparing','Shipped','Delivered','Failed','Returned')"
+        },
+        {
+          "name": "shipped_at",
+          "type": "datetime"
+        },
+        {
+          "name": "delivered_at",
+          "type": "datetime"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_user_addresses",
+      "label": "tb_user_addresses",
+      "tag": "Sistema",
+      "row": 0,
+      "col": 10,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "address_label",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "recipient_name",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "recipient_phone",
+          "type": "varchar(25)"
+        },
+        {
+          "name": "delivery_instructions",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "latitude",
+          "type": "decimal(10,7)"
+        },
+        {
+          "name": "longitude",
+          "type": "decimal(10,7)"
+        },
+        {
+          "name": "is_default",
+          "type": "tinyint(1)"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tb_users",
+      "label": "tb_users",
+      "tag": "Identidad",
+      "row": 1,
+      "col": 8,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "email",
+          "type": "varchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "nickname",
+          "type": "varchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "password",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_log",
+          "type": "datetime"
+        },
+        {
+          "name": "deleted_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbc_categories",
+      "label": "tbc_categories",
+      "tag": "Catálogo",
+      "row": 1,
+      "col": 9,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(150)",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "tinyint"
+        },
+        {
+          "name": "created_at",
+          "type": "datetime"
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbc_payment_methods_types",
+      "label": "tbc_payment_methods_types",
+      "tag": "Pagos",
+      "row": 3,
+      "col": 7,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "code",
+          "type": "varchar(30)",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbd_address_components",
+      "label": "tbd_address_components",
+      "tag": "Sistema",
+      "row": 1,
+      "col": 10,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": [
+            "pk",
+            "uk"
+          ]
+        },
+        {
+          "name": "address_ID",
+          "type": "bigint unsigned",
+          "references": "tb_user_addresses.ID",
+          "key": [
+            "uk",
+            "fk",
+            "fk"
+          ]
+        },
+        {
+          "name": "value",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "component_type",
+          "type": "varchar(50)"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "address_sup_ID",
+          "type": "bigint unsigned",
+          "references": "tbd_address_components.ID",
+          "key": "fk"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbd_cancellation_items",
+      "label": "tbd_cancellation_items",
+      "tag": "Pedidos",
+      "row": 5,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "cancellation_ID",
+          "type": "bigint unsigned",
+          "references": "tb_order_cancellations.ID",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "seller_order_ID",
+          "type": "int unsigned",
+          "references": "tbd_order_items.seller_order_ID",
+          "key": [
+            "fk",
+            "fk"
+          ]
+        },
+        {
+          "name": "order_item_ID",
+          "type": "int unsigned",
+          "references": "tbd_order_items.ID",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbd_carts_items",
+      "label": "tbd_carts_items",
+      "tag": "Carrito",
+      "row": 1,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "cart_ID",
+          "type": "int unsigned",
+          "references": "tb_carts.ID",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "provider_ID",
+          "type": "int",
+          "references": "tbd_products_users_providers.provider_user_id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "references": "tbd_products_users_providers.product_id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbd_order_items",
+      "label": "tbd_order_items",
+      "tag": "Pedidos",
+      "row": 6,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": [
+            "pk",
+            "uk"
+          ]
+        },
+        {
+          "name": "seller_order_ID",
+          "type": "int unsigned",
+          "references": "tb_buyer_orders.ID",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "references": "tbd_products_users_providers.product_id",
+          "key": "fk"
+        },
+        {
+          "name": "provider_ID",
+          "type": "int",
+          "references": "tbd_products_users_providers.provider_user_id",
+          "key": "fk"
+        },
+        {
+          "name": "product_name",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned"
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbd_products_categories",
+      "label": "tbd_products_categories",
+      "tag": "Catálogo",
+      "row": 2,
+      "col": 9,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "product_id",
+          "type": "int",
+          "references": "tb_products.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "category_id",
+          "type": "int",
+          "references": "tbc_categories.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "tinyint"
+        },
+        {
+          "name": "created_at",
+          "type": "datetime"
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbd_products_users_providers",
+      "label": "tbd_products_users_providers",
+      "tag": "Catálogo",
+      "row": 3,
+      "col": 9,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "product_id",
+          "type": "int",
+          "references": "tb_products.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "provider_user_id",
+          "type": "int",
+          "references": "tb_users.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "provider_sku",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "unit_cost",
+          "type": "decimal(10,2)"
+        },
+        {
+          "name": "lead_time_days",
+          "type": "smallint unsigned"
+        },
+        {
+          "name": "is_primary",
+          "type": "tinyint"
+        },
+        {
+          "name": "status",
+          "type": "tinyint"
+        },
+        {
+          "name": "created_at",
+          "type": "datetime"
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbd_return_items",
+      "label": "tbd_return_items",
+      "tag": "Pedidos",
+      "row": 7,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "return_ID",
+          "type": "bigint unsigned",
+          "references": "tb_returns.ID",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "seller_order_ID",
+          "type": "int unsigned",
+          "references": "tbd_order_items.seller_order_ID",
+          "key": [
+            "fk",
+            "fk"
+          ]
+        },
+        {
+          "name": "order_item_ID",
+          "type": "int unsigned",
+          "references": "tbd_order_items.ID",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned"
+        },
+        {
+          "name": "item_condition",
+          "type": "enum('Unopened','Opened','Damaged','Defective')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbd_user_payment_methods",
+      "label": "tbd_user_payment_methods",
+      "tag": "Pagos",
+      "row": 4,
+      "col": 7,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "payment_method_type_ID",
+          "type": "int unsigned",
+          "references": "tbc_payment_methods_types.ID",
+          "key": "fk"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)",
+          "key": "uk"
+        },
+        {
+          "name": "provider_method_ref",
+          "type": "varchar(255)",
+          "key": "uk"
+        },
+        {
+          "name": "label",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "last_four",
+          "type": "char(4)"
+        },
+        {
+          "name": "is_default",
+          "type": "tinyint(1)"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "tbd_users_wishlist_products",
+      "label": "tbd_users_wishlist_products",
+      "tag": "Catálogo",
+      "row": 4,
+      "col": 9,
+      "attributes": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "references": "tb_users.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "references": "tb_products.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "verificacion_manual_persistencia",
+      "label": "verificacion_manual_persistencia",
+      "tag": "Sistema",
+      "row": 2,
+      "col": 10,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "marcador",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "fecha_creacion",
+          "type": "timestamp"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "fk_3",
+      "from": "tb_buyer_orders",
+      "to": "tb_orders",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_4",
+      "from": "tb_buyer_orders",
+      "to": "tb_users",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_5",
+      "from": "tb_carts",
+      "to": "tb_users",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_6",
+      "from": "tb_order_cancellations",
+      "to": "tb_buyer_orders",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_7",
+      "from": "tb_orders",
+      "to": "tb_users",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_8",
+      "from": "tb_orders",
+      "to": "tb_user_addresses",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_9",
+      "from": "tb_payment_transaction",
+      "to": "tb_payments",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_10",
+      "from": "tb_payments",
+      "to": "tb_orders",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_11",
+      "from": "tb_payments",
+      "to": "tbd_user_payment_methods",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_12",
+      "from": "tb_people",
+      "to": "tb_users",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_13",
+      "from": "tb_refunds",
+      "to": "tb_payments",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_14",
+      "from": "tb_refunds",
+      "to": "tb_returns",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_15",
+      "from": "tb_refunds",
+      "to": "tb_order_cancellations",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_16",
+      "from": "tb_returns",
+      "to": "tb_buyer_orders",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_17",
+      "from": "tb_shipments",
+      "to": "tb_buyer_orders",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_18",
+      "from": "tb_shipments",
+      "to": "tb_user_addresses",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_19",
+      "from": "tb_user_addresses",
+      "to": "tb_users",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_20",
+      "from": "tbd_address_components",
+      "to": "tb_user_addresses",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_22",
+      "from": "tbd_cancellation_items",
+      "to": "tb_order_cancellations",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_23",
+      "from": "tbd_cancellation_items",
+      "to": "tbd_order_items",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_24",
+      "from": "tbd_carts_items",
+      "to": "tbd_products_users_providers",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "fk_25",
+      "from": "tbd_carts_items",
+      "to": "tb_carts",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "fk_26",
+      "from": "tbd_order_items",
+      "to": "tbd_products_users_providers",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_27",
+      "from": "tbd_order_items",
+      "to": "tb_buyer_orders",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_28",
+      "from": "tbd_products_categories",
+      "to": "tbc_categories",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_29",
+      "from": "tbd_products_categories",
+      "to": "tb_products",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_30",
+      "from": "tbd_products_users_providers",
+      "to": "tb_products",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_31",
+      "from": "tbd_products_users_providers",
+      "to": "tb_users",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_32",
+      "from": "tbd_return_items",
+      "to": "tb_returns",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_33",
+      "from": "tbd_return_items",
+      "to": "tbd_order_items",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_34",
+      "from": "tbd_user_payment_methods",
+      "to": "tb_users",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_35",
+      "from": "tbd_user_payment_methods",
+      "to": "tbc_payment_methods_types",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "fk_36",
+      "from": "tbd_users_wishlist_products",
+      "to": "tb_products",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "fk_37",
+      "from": "tbd_users_wishlist_products",
+      "to": "tb_users",
+      "label": "FK",
+      "fromCardinality": "many",
+      "fromOptional": false,
+      "toCardinality": "one",
+      "identifying": true
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Autorreferencia física",
+      "items": [
+        "Autorreferencia real del DDL: address_ID,address_sup_ID → address_ID,ID en tbd_address_components. Archify la documenta aquí porque no dibuja bucles."
+      ]
+    }
+  ]
+}
