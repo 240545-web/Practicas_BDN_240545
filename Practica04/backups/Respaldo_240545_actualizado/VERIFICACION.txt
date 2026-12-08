@@ -1,0 +1,29 @@
+Tablas históricas cotejadas: 18
+tb_carts 0
+tb_categories 3
+tb_logs 10515
+tb_order_items 0
+tb_orders 0
+tb_payments 0
+tb_people 1
+tb_products 10505
+tb_products_categories 0
+tb_products_staging 0
+tb_seller_orders 0
+tb_users 4
+tbc_payment_methods 3
+tbd_order_details 0
+tbd_shopping_cart 0
+tbd_users_offer_products 0
+tbd_users_wishlist_products 0
+tbd_wishlist 0
+Modelo actualizado: tb_products 10505
+Modelo actualizado: tb_users 4
+Modelo actualizado: tb_people 1
+Modelo actualizado: tb_logs 10515
+Modelo actualizado: tbc_categories 10
+Modelo actualizado: tbc_payment_methods_types 7
+Modelo actualizado: tbd_products_categories 504
+Sin datos de prueba ni transacciones prestadas del otro respaldo.
+Vistas compiladas: 25. Rutinas: 14. Disparadores: 72. Eventos: 1 (desactivado).
+Claves foráneas verificadas: 37, sin referencias huérfanas.

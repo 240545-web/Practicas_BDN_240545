@@ -1,0 +1,44 @@
+RESPALDO ACTUALIZADO DE db_test | 240545
+
+Restauración (MySQL 8.4; probado en MySQL 8.4.9)
+1. Descomprime el ZIP.
+2. En MySQL Workbench, abre la conexión de destino y luego Archivo > Abrir script SQL.
+3. Abre 240545_db_test_actualizada.sql y ejecuta el script completo, deteniéndote ante cualquier error.
+   En CMD también puedes ejecutarlo así, ajustando usuario, puerto y ruta:
+   mysql --host=127.0.0.1 --port=3306 --user=TU_USUARIO -p < 240545_db_test_actualizada.sql
+4. Actualiza el panel SCHEMAS y selecciona db_test_240545_actualizada.
+
+El archivo crea un esquema NUEVO. No lo ejecutes usando --force ni sobre una
+base de datos con ese nombre. Si el esquema ya existe, conserva esa versión y
+restaura en un servidor de pruebas que no tenga ese nombre. La cuenta de importación
+necesita permisos de creación de objetos (tablas, vistas, rutinas, eventos y
+disparadores); los usuarios y permisos del servidor no se importan.
+La aplicación anterior puede requerir cambios para conectarse al modelo nuevo:
+pruébala antes de sustituir su conexión habitual.
+
+Origen de los datos:
+  240545-web/Practicas_BDN_240545, main
+  Practica03/backups/respaldo_final_240545.sql (exportación 2026-10-21).
+Referencia de estructura:
+  RodriguezBJLuis/Practicas_BDN_240480, Practica04
+  Practica04/Backups/Respaldo_db_test_20261109_trazabilidad_roles.sql
+  (publicado en la rama el 2026-12-01).
+
+Conservación y cambios
+- Las 18 tablas con prefijo legado_ conservan las filas y columnas del respaldo
+  de origen; son instantáneas históricas, no tablas activas del modelo nuevo.
+- Se migraron 10,505 productos, 4 usuarios, 1 registro de persona y 10,515
+  entradas de auditoría. El historial conserva los campos que no existen en
+  el modelo nuevo; no se inventaron géneros ni roles históricos.
+- Se mantuvieron las 3 categorías originales y se agregaron las 7 faltantes
+  del catálogo de referencia. Se conservaron las 504 relaciones de categorías
+  presentes en los productos. Los 10,001 productos sin categoría siguen así
+  para no asignarles una categoría incorrecta.
+- Se agregaron 4 tipos de pago de la referencia y se trasladaron los 3 del
+  origen. Los códigos DEMO representan tipos de prueba, no transacciones.
+- No se copiaron cuentas, pedidos, pagos, direcciones ni bitácoras de Luis.
+  Las tablas operativas que estaban vacías no se rellenaron con compras ficticias.
+- El respaldo conserva datos originales de usuarios. Compártelo en privado,
+  solo con el dueño o con quien esté autorizado; no lo subas a un repo público.
+- El evento de inventario queda desactivado por defecto. No se incluye
+  configuración global de MySQL ni credenciales de conexión.
