@@ -12,7 +12,5 @@ Periodo: Septiembre - Diciembre 2026
 
 ## Diccionario de datos
 
-El diccionario detallado de `db_test` está disponible en [Ver diccionario de datos](https://240545-web.github.io/Practicas_BDN_240545/diccionario_datos.html).
-
-Prompt utilizado: “Realiza un diccionario de datos detallado para el modelo `db_test` de este repositorio. Revisa los scripts SQL como fuente de verdad, documenta tablas, columnas, tipos, nulabilidad, valores predeterminados, claves, restricciones, relaciones y discrepancias entre variantes. Genera un diagrama de relaciones con Archify y prepara el sitio estático para publicarlo en GitHub Pages.”
+[Ver diccionario de datos](https://240545-web.github.io/Practicas_BDN_240545/Practica04/diccionario_datos.html)
 
