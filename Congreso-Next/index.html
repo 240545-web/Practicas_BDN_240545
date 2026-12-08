@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090d1e">
+<script>try{const t=localStorage.getItem("congreso-next-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Congreso Next 2026 - Archify | UTXJ</title>
 <style>
 :root{color-scheme:dark;--ink:#f4f6ff;--muted:#bdc6dc;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.22);--blue:#71d9ff;--violet:#b496ff;--pink:#ff93d1;--gold:#ffcf70;--green:#88e6bd}
@@ -30,12 +31,23 @@
 .photo-lightbox button{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.1);color:var(--ink);padding:7px 13px;cursor:pointer}
 @media(max-width:760px){.day-track:before{left:7px;transform:none}.event-card:nth-child(odd)::after,.event-card:nth-child(even)::after{left:-18px;right:auto;width:18px;top:32px}.event-dot,.event-card:nth-child(even) .event-dot{left:-25px;right:auto;top:26px}.foto-glass{min-height:145px}.foto-glass img{width:110px;height:110px}}
 
+
+.header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.header-tool{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.09);color:var(--ink);font:inherit;font-size:.78rem;font-weight:750;cursor:pointer;backdrop-filter:blur(12px)}.header-tool:hover{border-color:var(--blue);transform:translateY(-1px)}
+.activity-map{display:grid;gap:12px}.activity-map-day{padding:12px 14px;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(255,255,255,.035);transition:border-color .2s ease,background .2s ease}.activity-map-day.is-active{border-color:rgba(255,209,102,.8);background:rgba(255,209,102,.07);box-shadow:0 0 0 1px rgba(255,209,102,.12)}.activity-map-day h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}.activity-map-day.is-active h3{color:#ffd166}.activity-map-track{position:relative;display:flex;gap:8px;overflow-x:auto;padding:6px 4px 10px;scrollbar-width:thin;scrollbar-color:rgba(255,209,102,.45) transparent}.activity-map-track:before{content:"";position:absolute;left:12px;right:12px;top:16px;height:2px;background:linear-gradient(90deg,rgba(255,209,102,.35),#ffd166,rgba(255,209,102,.35));z-index:0}.map-node{position:relative;z-index:1;display:flex;flex:0 0 126px;min-height:82px;flex-direction:column;align-items:flex-start;gap:4px;text-decoration:none;text-align:left;padding:0 9px 8px;border:0;border-radius:11px;background:transparent;color:var(--ink);cursor:pointer}.map-node-dot{display:grid;place-items:center;width:20px;height:20px;margin:0 0 2px;border-radius:50%;border:2px solid #ffd166;background:#141a2d;color:#ffd166;font-size:.56rem;font-weight:850;box-shadow:0 0 0 4px rgba(255,209,102,.1);transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}.map-node-time{font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}.map-node-title{font-size:.7rem;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.map-node:hover .map-node-dot,.map-node.is-active .map-node-dot{transform:scale(1.18);background:#ffd166;color:#111827;box-shadow:0 0 0 6px rgba(255,209,102,.16),0 0 18px rgba(255,209,102,.6)}.event-card.timeline-left{grid-column:1;margin:0;align-self:start}.event-card.timeline-right{grid-column:2;margin:0;align-self:start}.day-track .event-card:nth-child(even),.day-track .event-card:nth-child(odd):not(:first-child){margin-top:0}.event-card.timeline-left .event-dot{left:auto;right:-37px}.event-card.timeline-right .event-dot{left:-37px;right:auto}.event-card.timeline-left::after{left:auto;right:-30px}.event-card.timeline-right::after{left:-30px;right:auto}.event-card.map-target-flash{animation:target-pulse 1.2s ease-out 2}@keyframes target-pulse{0%,100%{box-shadow:0 16px 38px rgba(0,0,0,.22)}50%{box-shadow:0 0 0 3px rgba(255,209,102,.65),0 0 30px rgba(255,209,102,.35)}}
+.quick-note{display:grid;gap:5px;margin-top:10px;padding:11px 12px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(255,255,255,.04)}.quick-note label,.day-reflection h3{font-size:.8rem;color:var(--day,var(--blue));font-weight:800;margin:0}.quick-note textarea,.day-reflection textarea{width:100%;resize:vertical;min-height:56px;border:1px solid rgba(255,255,255,.17);border-radius:10px;background:rgba(4,9,21,.28);color:var(--ink);padding:9px 10px;font:inherit;font-size:.8rem;line-height:1.45;outline:none}.quick-note textarea:focus,.day-reflection textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,217,255,.12)}.quick-note small,.day-reflection small{font-size:.68rem;color:var(--muted)}.day-reflection{--day:var(--blue);margin:14px 0 0;padding:16px;border-radius:18px;display:grid;gap:8px}.day-miercoles .day-reflection{--day:var(--violet)}.day-jueves .day-reflection{--day:var(--pink)}.day-viernes .day-reflection{--day:var(--gold)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:root[data-theme="light"]{color-scheme:light;--ink:#1d2940;--muted:#58667e;--glass:rgba(255,255,255,.78);--line:rgba(35,53,82,.2);--blue:#1675a4;--violet:#7054bb;--pink:#b44280;--gold:#956000;--green:#18784f}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 16% 3%,rgba(70,169,220,.19),transparent 33rem),radial-gradient(ellipse at 87% 16%,rgba(177,83,255,.11),transparent 30rem),linear-gradient(150deg,#eff7ff,#f3f1ff 48%,#f8fbff);color:#1d2940}
+:root[data-theme="light"] body:before{background:radial-gradient(circle at 78% 80%,rgba(79,168,200,.1),transparent 24rem)}:root[data-theme="light"] .glass{background:rgba(255,255,255,.78);border-color:rgba(35,53,82,.2);box-shadow:0 18px 55px rgba(37,57,86,.12)}:root[data-theme="light"] .site-header.glass{background:rgba(255,255,255,.88)}:root[data-theme="light"] .event-card{background:rgba(255,255,255,.82);border-color:rgba(35,53,82,.22);box-shadow:0 14px 34px rgba(38,55,86,.12)}:root[data-theme="light"] .event-card h3,:root[data-theme="light"] .speaker{color:#1d2940}:root[data-theme="light"] .reflection{background:rgba(247,250,255,.9);border-color:rgba(35,53,82,.15)}:root[data-theme="light"] .reflection p,:root[data-theme="light"] .reflection ul{color:#344158}:root[data-theme="light"] .foto-glass{background:rgba(240,246,255,.74);border-color:rgba(35,53,82,.24)}:root[data-theme="light"] .photo-placeholder{color:#52617a}:root[data-theme="light"] .event-meta span{color:#52617a;border-color:rgba(35,53,82,.17)}:root[data-theme="light"] .filter-button{color:#344158;background:rgba(255,255,255,.76);border-color:rgba(35,53,82,.2)}:root[data-theme="light"] .filter-button.active{color:#fff;background:linear-gradient(100deg,#227da7,#6d63b8)}:root[data-theme="light"] .progress-panel{background:rgba(255,255,255,.92)}:root[data-theme="light"] .activity-map-day{background:rgba(255,255,255,.5);border-color:rgba(35,53,82,.15)}:root[data-theme="light"] .map-node{color:#1d2940}:root[data-theme="light"] .map-node-dot{background:#fff;color:#805800;border-color:#b88100}:root[data-theme="light"] .map-node.is-active .map-node-dot,:root[data-theme="light"] .map-node:hover .map-node-dot{background:#d99a00;color:#fff}:root[data-theme="light"] .quick-note,:root[data-theme="light"] .absence-card{background:rgba(255,255,255,.72);border-color:rgba(35,53,82,.2);color:#344158}:root[data-theme="light"] .quick-note textarea,:root[data-theme="light"] .day-reflection textarea{background:rgba(255,255,255,.92);color:#1d2940;border-color:rgba(35,53,82,.2)}:root[data-theme="light"] .header-tool{background:rgba(255,255,255,.82);border-color:rgba(35,53,82,.2);color:#1d2940}
+@media(max-width:760px){.header-tools{justify-content:flex-start}.site-header{flex-wrap:wrap}.activity-map-day{padding:10px}.event-card.timeline-left,.event-card.timeline-right{grid-column:1;margin:0}.event-card.timeline-left .event-dot,.event-card.timeline-right .event-dot{left:-25px;right:auto}.event-card.timeline-left::after,.event-card.timeline-right::after{left:-18px;right:auto;width:18px}.day-reflection{margin-top:12px}}
+@media print{*{color:#000!important;background:#fff!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;filter:none!important}html,body{background:#fff!important;color:#000!important;font-size:10pt!important}.site-header,.progress-panel,.hero,.quick-nav,.filter-panel,.archify-map,.page-footer,.header-tools,.expand-toggle,.foto-glass,.photo-lightbox,.no-results{display:none!important}main{margin:0!important}.timeline{max-width:none!important;padding:0!important}.day-section,.day-section[hidden]{display:block!important;margin:0 0 18pt!important;break-inside:auto}.day-heading{border-color:#555!important;margin:0 0 8pt!important}.day-track{display:block!important;padding:0!important}.day-track:before,.event-dot,.event-card::after{display:none!important}.event-card,.event-card[hidden]{display:block!important;opacity:1!important;transform:none!important;margin:0 0 10pt!important;padding:11pt!important;border:1px solid #666!important;border-radius:6pt!important;break-inside:avoid}.reflection-grid,.reflection-grid[hidden]{display:grid!important}.reflection,.quick-note,.day-reflection,.absence-card{border:1px solid #777!important;background:#fff!important;color:#000!important}.reflection p,.reflection ul,.event-meta span,.speaker,.event-card h3,.day-status,.eyebrow{color:#000!important}.quick-note textarea,.day-reflection textarea{border:0!important;padding:2pt 0!important;min-height:auto!important;color:#000!important}.quick-note small,.day-reflection small{display:none!important}.day-reflection{break-inside:avoid!important}.no-results{display:none!important}}
+
 </style>
 </head>
 <body>
 <header class="site-header glass">
   <div class="brand"><h1>CONGRESO NEXT 2026 · ARCHIFY | UTXJ</h1><p>Bitácora académica · 23 al 27 de noviembre de 2026</p></div>
   <div class="identity"><strong>Emigdio Yait Aguirre Martinez · Matrícula 240545</strong><br><span class="degree">División de Carrera Área Tecnologías de la Información<br>Ingeniería en Tecnologías de la Información e Innovación Digital</span><br><span class="access">ACCESO OFICIAL ACTIVO · ID: 75C59C78</span></div>
+  <div class="header-tools"><button class="header-tool" id="theme-toggle" type="button" aria-label="Cambiar a modo día" title="Cambiar modo de color"><span id="theme-icon" aria-hidden="true">☀️</span><span id="theme-label">Día</span></button><button class="header-tool print-button" id="print-page" type="button">Imprimir / Guardar PDF</button></div>
 </header>
 <main>
 
@@ -65,14 +77,8 @@
 
 
 <section class="archify-map glass" aria-labelledby="map-title">
-  <div class="section-heading"><div><p class="eyebrow">Mapa de navegación</p><h2 id="map-title">Recorrido Archify · cinco días</h2></div><span class="map-key"><i></i> actividad en la línea del tiempo</span></div>
-  <div class="day-map" aria-label="Días conectados del Congreso Next">
-    <a class="map-node" href="#evento-01" data-map-day="lunes"><span class="map-dot"></span><strong>Lunes</strong><small>7 actividades · virtual</small></a>
-    <a class="map-node map-absence" href="#martes" data-map-day="martes"><span class="map-dot"></span><strong>Martes</strong><small>No asistí</small></a>
-    <a class="map-node" href="#evento-08" data-map-day="miercoles"><span class="map-dot"></span><strong>Miércoles</strong><small>6 ponencias</small></a>
-    <a class="map-node" href="#evento-14" data-map-day="jueves"><span class="map-dot"></span><strong>Jueves</strong><small>2 talleres</small></a>
-    <a class="map-node" href="#evento-16" data-map-day="viernes"><span class="map-dot"></span><strong>Viernes</strong><small>7 ponencias + Archify</small></a>
-  </div>
+  <div class="section-heading"><div><p class="eyebrow">Mapa de navegación</p><h2 id="map-title">Mapa Archify · 23 actividades conectadas</h2></div><span class="map-key"><i></i> cada nodo abre su actividad</span></div>
+  <div class="activity-map" id="activity-map" aria-label="Mapa Archify de las 23 actividades"></div>
 </section>
 
 <div class="timeline" id="timeline">
@@ -90,7 +96,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>El lenguaje es el puente entre las personas y los sistemas de IA. Trabajar PLN en español también invita a revisar qué expresiones y contextos quedan representados.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Pensar cómo influyen los datos lingüísticos en las respuestas.</li><li>Reconocer los matices del español en una interacción.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Comparar tres instrucciones en español y anotar sus diferencias. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-01">Nota rápida</label><textarea id="nota-01" class="quick-note-input" data-note-id="01" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-02" data-day="lunes" data-attendance="si" data-mode="virtual" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">10:00</span><span class="event-type">Ponencia</span></div>
@@ -103,7 +110,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>La innovación con IA debe considerar a las personas que la usan y a quienes podrían quedar fuera. La responsabilidad y la inclusión forman parte del diseño.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Revisar quién se beneficia de una herramienta.</li><li>Considerar accesibilidad y posibles sesgos.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Revisar una herramienta que uso y proponer una mejora de inclusión. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-02">Nota rápida</label><textarea id="nota-02" class="quick-note-input" data-note-id="02" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-03" data-day="lunes" data-attendance="si" data-mode="virtual" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">11:00</span><span class="event-type">Ponencia</span></div>
@@ -116,7 +124,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>Los LLMs y agentes pueden apoyar tareas, pero hace falta entender sus límites y revisar sus resultados. Mantenerse al día también implica aprender a colaborar críticamente con estas herramientas.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Distinguir una sugerencia de una respuesta verificada.</li><li>Elegir tareas donde un agente aporte valor.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Documentar un flujo de trabajo asistido por IA y revisar cada resultado. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-03">Nota rápida</label><textarea id="nota-03" class="quick-note-input" data-note-id="03" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-04" data-day="lunes" data-attendance="si" data-mode="virtual" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">13:00</span><span class="event-type">Ponencia</span></div>
@@ -129,7 +138,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>La ingeniería social pone a las personas en el centro de la seguridad. Reconocer señales de manipulación ayuda a detener una acción antes de compartir información.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Observar urgencia y solicitudes inusuales.</li><li>Confirmar la identidad por un canal independiente.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Preparar una lista personal de verificación antes de abrir enlaces o adjuntos. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-04">Nota rápida</label><textarea id="nota-04" class="quick-note-input" data-note-id="04" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-05" data-day="lunes" data-attendance="si" data-mode="virtual" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">15:00</span><span class="event-type">Ponencia</span></div>
@@ -142,7 +152,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>La IA puede acompañar el desarrollo, mientras la persona conserva la responsabilidad sobre el código. Probar, leer y comprender cada cambio sigue siendo parte del trabajo.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Usar asistencia para explorar alternativas.</li><li>Validar el código con pruebas y revisión propia.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Aplicar una sugerencia de IA a un ejercicio y explicar cada línea aceptada. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-05">Nota rápida</label><textarea id="nota-05" class="quick-note-input" data-note-id="05" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-06" data-day="lunes" data-attendance="si" data-mode="virtual" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">16:00</span><span class="event-type">Ponencia</span></div>
@@ -155,7 +166,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>La navegación de un robot móvil puede plantearse desde una arquitectura que integra distintas modalidades. El tema me lleva a pensar cómo se conectan percepción y decisión.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Identificar qué información aporta cada modalidad.</li><li>Relacionar percepción del entorno con navegación.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Dibujar un esquema simple de entradas y salidas para un robot móvil. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-06">Nota rápida</label><textarea id="nota-06" class="quick-note-input" data-note-id="06" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-07" data-day="lunes" data-attendance="si" data-mode="virtual" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">17:00</span><span class="event-type">Ponencia</span></div>
@@ -168,8 +180,10 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>Los datos pueden apoyar decisiones cuando se interpretan dentro de su contexto. Analizar también exige preguntarse qué no muestran y qué incertidumbre permanece.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Separar datos observados de conclusiones.</li><li>Comunicar hallazgos de forma comprensible.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Crear una visualización breve y acompañarla con una limitación explícita. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-07">Nota rápida</label><textarea id="nota-07" class="quick-note-input" data-note-id="07" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article></div>
+<section class="day-reflection glass" data-day-reflection="lunes"><h3>Reflexión del día - ¿Qué aprendí hoy?</h3><label class="sr-only" for="reflexion-lunes">Reflexión del día lunes</label><textarea id="reflexion-lunes" class="day-reflection-input" rows="3">Aprendí que la IA empieza con las palabras y que el lenguaje también puede reflejar sesgos. Me llevo la tarea de revisar el contexto antes de confiar en una respuesta.</textarea><small>Texto editable; se guarda en este dispositivo.</small></section>
 </section>
 <section class="day-section day-martes" id="martes" data-day="martes" data-attendance="no" aria-labelledby="martes-heading">
   <header class="day-heading"><div><p class="eyebrow">24 de noviembre de 2026</p><h2 id="martes-heading">Martes · Sin sede de ponencias</h2></div><span class="day-status">No asistí</span></header>
@@ -189,7 +203,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>El análisis de la marcha combina observación del movimiento con herramientas de IA y ambientes virtuales. La interpretación debe permanecer ligada al contexto de la persona.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Pensar qué señales describen el movimiento.</li><li>Considerar cómo se presenta la información en un entorno virtual.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Investigar un método de captura de movimiento y resumir su propósito. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-08">Nota rápida</label><textarea id="nota-08" class="quick-note-input" data-note-id="08" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-09" data-day="miercoles" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">09:50</span><span class="event-type">Ponencia</span></div>
@@ -202,7 +217,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>Revisar el estado actual de la IA requiere distinguir capacidades, límites y expectativas. Una mirada crítica ayuda a no confundir demostraciones con soluciones universales.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Contrastar promesas con tareas concretas.</li><li>Identificar límites y necesidades de supervisión.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Elegir una afirmación sobre IA y buscar cómo podría comprobarse. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-09">Nota rápida</label><textarea id="nota-09" class="quick-note-input" data-note-id="09" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-10" data-day="miercoles" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">10:40</span><span class="event-type">Ponencia</span></div>
@@ -215,7 +231,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>La seguridad informática cambia junto con las herramientas y las amenazas. Incorporar IA hace necesario pensar en protección, revisión y respuesta responsable.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Relacionar seguridad con hábitos cotidianos.</li><li>Considerar riesgos al compartir datos con sistemas.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Actualizar mis prácticas de seguridad y revisar permisos de una aplicación. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-10">Nota rápida</label><textarea id="nota-10" class="quick-note-input" data-note-id="10" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-11" data-day="miercoles" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">12:00</span><span class="event-type">Ponencia</span></div>
@@ -228,7 +245,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>El aprendizaje automático puede apoyar tareas relacionadas con salud, pero sus resultados requieren interpretación clínica. La IA no reemplaza al doctor ni al juicio profesional.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Distinguir apoyo de diagnóstico definitivo.</li><li>Considerar la calidad y el contexto de los datos.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Redactar un ejemplo de uso de ML en salud con una limitación y supervisión humana. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-11">Nota rápida</label><textarea id="nota-11" class="quick-note-input" data-note-id="11" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-12" data-day="miercoles" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">12:50</span><span class="event-type">Ponencia</span></div>
@@ -241,7 +259,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>El diagnóstico aumentado plantea herramientas que acompañan el trabajo médico. La decisión clínica necesita contexto, explicación y responsabilidad humana.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Pensar cómo presentar una recomendación al personal médico.</li><li>Valorar la comunicación de incertidumbre.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Esbozar una interfaz que muestre una sugerencia sin ocultar sus límites. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-12">Nota rápida</label><textarea id="nota-12" class="quick-note-input" data-note-id="12" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-13" data-day="miercoles" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">13:40</span><span class="event-type">Ponencia</span></div>
@@ -254,8 +273,10 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>El tema conecta el análisis de sueño con la apnea obstructiva y la IA. Un resultado tecnológico debe servir como apoyo para comprender mejor la información clínica.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Distinguir señales medidas de una interpretación médica.</li><li>Considerar privacidad en datos de salud.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Escribir una nota sobre privacidad y supervisión para un caso de análisis del sueño. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-13">Nota rápida</label><textarea id="nota-13" class="quick-note-input" data-note-id="13" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article></div>
+<section class="day-reflection glass" data-day-reflection="miercoles"><h3>Reflexión del día - ¿Qué aprendí hoy?</h3><label class="sr-only" for="reflexion-miercoles">Reflexión del día miercoles</label><textarea id="reflexion-miercoles" class="day-reflection-input" rows="3">Aprendí sobre aplicaciones de IA en salud y la importancia de que acompañe el trabajo clínico. La tecnología no reemplaza al doctor ni su criterio.</textarea><small>Texto editable; se guarda en este dispositivo.</small></section>
 </section>
 <section class="day-section day-jueves" aria-labelledby="jueves">
   <header class="day-heading"><div><p class="eyebrow">26 de noviembre de 2026</p><h2 id="jueves">Jueves · Lab 1 TI</h2></div><span class="day-status">Asistí · Taller Prompt MLL · 2 sesiones</span></header>
@@ -271,7 +292,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>Un buen prompt es ingeniería, no suerte: se construye con objetivo, contexto e instrucciones claras. Probar y ajustar permite entender cómo cambia la respuesta.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Separar objetivo, contexto y formato esperado.</li><li>Observar qué instrucción mejora el resultado.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Diseñar y comparar dos versiones de un prompt para la misma tarea. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-14">Nota rápida</label><textarea id="nota-14" class="quick-note-input" data-note-id="14" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-15" data-day="jueves" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">11:00</span><span class="event-type">Taller</span></div>
@@ -284,8 +306,10 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>La segunda sesión continúa el trabajo práctico con prompts y LLMs. Iterar con intención ayuda a obtener respuestas más útiles y fáciles de revisar.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Evaluar la respuesta contra el propósito inicial.</li><li>Ajustar instrucciones cuando falte precisión.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Guardar una plantilla de prompt y documentar cuándo conviene usarla. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-15">Nota rápida</label><textarea id="nota-15" class="quick-note-input" data-note-id="15" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article></div>
+<section class="day-reflection glass" data-day-reflection="jueves"><h3>Reflexión del día - ¿Qué aprendí hoy?</h3><label class="sr-only" for="reflexion-jueves">Reflexión del día jueves</label><textarea id="reflexion-jueves" class="day-reflection-input" rows="3">Aprendí que un buen prompt es ingeniería, no suerte: definir objetivo, contexto y formato cambia el trabajo con un LLM.</textarea><small>Texto editable; se guarda en este dispositivo.</small></section>
 </section>
 <section class="day-section day-viernes" aria-labelledby="viernes">
   <header class="day-heading"><div><p class="eyebrow">27 de noviembre de 2026</p><h2 id="viernes">Viernes · Cancha techada UTXJ</h2></div><span class="day-status">Asistí de 08:30 a 18:00 · 7 ponencias y exposición</span></header>
@@ -301,7 +325,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>El título me invita a pensar en una pausa consciente antes de seguir avanzando. Una experiencia compartida puede abrir preguntas sobre disciplina y propósito.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Conectar el título con una experiencia personal.</li><li>Identificar una idea que quiera conservar del encuentro.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Escribir una reflexión personal y una acción concreta para la semana. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-16">Nota rápida</label><textarea id="nota-16" class="quick-note-input" data-note-id="16" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-17" data-day="viernes" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">10:30</span><span class="event-type">Ponencia</span></div>
@@ -314,7 +339,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>La pregunta del título invita a revisar cuánto entendemos de las herramientas que usamos. Saber usar IA también implica cuestionar, verificar y explicar sus resultados.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Diferenciar familiaridad de comprensión.</li><li>Practicar preguntas para verificar una respuesta.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Explicar con mis palabras un resultado generado por IA y cómo lo revisé. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-17">Nota rápida</label><textarea id="nota-17" class="quick-note-input" data-note-id="17" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-18" data-day="viernes" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">11:10</span><span class="event-type">Ponencia</span></div>
@@ -327,7 +353,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>Un copiloto puede acompañar el aprendizaje de código y algoritmos, pero aprender requiere comprender los pasos. La herramienta sirve mejor cuando hace visible el razonamiento.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Pedir explicaciones además de soluciones.</li><li>Usar el código como material para aprender y revisar.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Resolver un ejercicio y comparar mi razonamiento con una explicación asistida. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-18">Nota rápida</label><textarea id="nota-18" class="quick-note-input" data-note-id="18" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-19" data-day="viernes" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">12:45</span><span class="event-type">Ponencia</span></div>
@@ -340,7 +367,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>El título abre una conversación sobre trayectorias y formación. La identidad profesional también se construye con las experiencias y los aprendizajes compartidos.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Reconocer aprendizajes que me identifican.</li><li>Escuchar trayectorias distintas a la propia.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Redactar una breve presentación de mi formación y el aporte que quiero hacer. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-19">Nota rápida</label><textarea id="nota-19" class="quick-note-input" data-note-id="19" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-20" data-day="viernes" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">13:30</span><span class="event-type">Ponencia</span></div>
@@ -353,7 +381,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>El paso del código al dato permite pensar cómo se construyen herramientas tecnológicas. El futuro también depende de las decisiones que tomamos al diseñar y utilizar sistemas.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Relacionar código, datos y propósito.</li><li>Pensar qué responsabilidad acompaña el desarrollo.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Documentar el flujo de datos de un proyecto propio desde entrada hasta resultado. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-20">Nota rápida</label><textarea id="nota-20" class="quick-note-input" data-note-id="20" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-21" data-day="viernes" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">14:15</span><span class="event-type">Ponencia</span></div>
@@ -366,7 +395,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>La innovación tecnológica es de personas: también importan los procesos y la experiencia alrededor del producto. Diseñar implica comprender a quienes participan y usan una solución.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Mirar el proceso además del producto terminado.</li><li>Incluir necesidades de las personas usuarias.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Entrevistar a una persona usuaria y convertir una necesidad en una mejora concreta. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-21">Nota rápida</label><textarea id="nota-21" class="quick-note-input" data-note-id="21" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-22" data-day="viernes" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">15:00</span><span class="event-type">Ponencia</span></div>
@@ -379,7 +409,8 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>Un ecosistema digital reúne relaciones entre personas, procesos y herramientas. Comprender esas conexiones ayuda a mirar más allá de una aplicación aislada.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Identificar actores y conexiones de un servicio digital.</li><li>Observar cómo una plataforma depende de otras.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Dibujar el ecosistema digital de un servicio que utilizo. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-22">Nota rápida</label><textarea id="nota-22" class="quick-note-input" data-note-id="22" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article><article class="event-card" id="evento-23" data-day="viernes" data-attendance="si" data-mode="presencial" tabindex="0">
   <span class="event-dot" aria-hidden="true"></span>
   <div class="event-top"><span class="time">18:00</span><span class="event-type">Exposición</span></div>
@@ -392,8 +423,10 @@
     <section class="reflection"><h4>Mis conclusiones</h4><p>Presentar Archify fue una oportunidad para compartir mi proyecto y recibir preguntas. La tecnología cobra sentido cuando se explica con claridad a las personas.</p></section>
     <section class="reflection"><h4>Mis puntos de interés</h4><ul><li>Comunicar el propósito y el recorrido de Archify.</li><li>Escuchar comentarios para orientar mejoras.</li></ul></section>
     <section class="reflection"><h4>Mi reto personal</h4><p>Registrar retroalimentación de la exposición y priorizar una mejora para Archify. <span class="due-date">Fecha propuesta: 30 de noviembre de 2026.</span></p></section>
-  </div>
+  <section class="quick-note"><label for="nota-23">Nota rápida</label><textarea id="nota-23" class="quick-note-input" data-note-id="23" rows="2" placeholder="Escribe una nota para esta actividad…"></textarea><small>Se guarda en este dispositivo.</small></section>
+</div>
 </article></div>
+<section class="day-reflection glass" data-day-reflection="viernes"><h3>Reflexión del día - ¿Qué aprendí hoy?</h3><label class="sr-only" for="reflexion-viernes">Reflexión del día viernes</label><textarea id="reflexion-viernes" class="day-reflection-input" rows="3">Aprendí que la tecnología es de personas. Al exponer Archify, explicar el propósito y escuchar comentarios también forma parte de construir.</textarea><small>Texto editable; se guarda en este dispositivo.</small></section>
 </section>
 </div>
 <p class="no-results" id="no-results">No encontramos actividades con esos filtros. Prueba otra búsqueda.</p>
@@ -405,7 +438,62 @@
 (() => {
   const root = document.documentElement;
   root.classList.add('js-ready');
+  const storageGet = key => { try { return localStorage.getItem(key); } catch (error) { return null; } };
+  const storageSet = (key, value) => { try { localStorage.setItem(key, value); } catch (error) {} };
+  const themeButton = document.getElementById('theme-toggle');
+  const setTheme = theme => {
+    const selected = theme === 'light' ? 'light' : 'dark';
+    root.dataset.theme = selected;
+    storageSet('congreso-next-theme', selected);
+    const light = selected === 'light';
+    document.getElementById('theme-icon').textContent = light ? '🌙' : '☀️';
+    document.getElementById('theme-label').textContent = light ? 'Noche' : 'Día';
+    themeButton.setAttribute('aria-label', light ? 'Cambiar a modo noche' : 'Cambiar a modo día');
+    document.querySelector('meta[name="theme-color"]').content = light ? '#eff7ff' : '#090d1e';
+  };
+  setTheme(storageGet('congreso-next-theme') || root.dataset.theme || 'dark');
+  themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
+  document.getElementById('print-page').addEventListener('click', () => window.print());
   const cards = [...document.querySelectorAll('.event-card')];
+  const mapRoot = document.getElementById('activity-map');
+  const dayLabels = {lunes:'Lunes · 23 nov', miercoles:'Miércoles · 25 nov', jueves:'Jueves · 26 nov', viernes:'Viernes · 27 nov'};
+  const mapDays = new Map();
+  cards.forEach(card => {
+    const day = card.dataset.day;
+    let group = mapDays.get(day);
+    if (!group) {
+      group = document.createElement('section');
+      group.className = 'activity-map-day';
+      group.dataset.day = day;
+      const heading = document.createElement('h3');
+      heading.textContent = dayLabels[day] || day;
+      const track = document.createElement('div');
+      track.className = 'activity-map-track';
+      group.append(heading, track);
+      mapRoot.append(group);
+      mapDays.set(day, {group, track});
+    }
+    const title = card.querySelector('h3').textContent.trim();
+    const time = card.querySelector('.time').textContent.trim();
+    const node = document.createElement('a');
+    node.className = 'map-node';
+    node.href = `#${card.id}`;
+    node.dataset.target = card.id;
+    node.title = `${time} · ${title}`;
+    node.setAttribute('aria-label', `Ir a ${time}, ${title}`);
+    const dot = document.createElement('span');
+    dot.className = 'map-node-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    dot.textContent = card.id.slice(-2);
+    const nodeTime = document.createElement('span');
+    nodeTime.className = 'map-node-time';
+    nodeTime.textContent = time;
+    const nodeTitle = document.createElement('span');
+    nodeTitle.className = 'map-node-title';
+    nodeTitle.textContent = title;
+    node.append(dot, nodeTime, nodeTitle);
+    mapDays.get(day).track.append(node);
+  });
   const photoDialog = document.getElementById('photo-lightbox');
   const enlargedPhoto = document.getElementById('lightbox-image');
   document.querySelectorAll('.foto-glass img').forEach(image => {
@@ -463,7 +551,12 @@
       sectionCards.forEach(card => {
         const visible = cardMatches(card);
         card.hidden = !visible;
-        if (visible) { shown++; visibleInSection++; }
+        card.classList.remove('timeline-left', 'timeline-right');
+        if (visible) {
+          card.classList.add(visibleInSection % 2 === 0 ? 'timeline-left' : 'timeline-right');
+          shown++;
+          visibleInSection++;
+        }
       });
       const showAbsence = absenceMatches(section);
       if (showAbsence) absenceShown = true;
@@ -472,6 +565,7 @@
       const visible = visibleInSection > 0 || showAbsence;
       section.hidden = !visible;
     });
+    if (activeCardId && document.getElementById(activeCardId)?.hidden) setActiveMapNode(null);
     resultCount.textContent = `${shown}${currentFilter === 'all' && !search.value ? ' actividades' : ' resultados'}${absenceShown ? ' · inasistencia incluida' : ''}`;
     noResults.classList.toggle('visible', shown === 0 && !absenceShown);
     updateProgress();
@@ -486,7 +580,35 @@
     applyFilters();
   }));
   search.addEventListener('input', applyFilters);
-  document.querySelectorAll('.map-node').forEach(node => node.addEventListener('click', () => {
+  const mapNodes = [...mapRoot.querySelectorAll('.map-node')];
+  let activeCardId = null;
+  const setActiveMapNode = id => {
+    activeCardId = id || null;
+    mapNodes.forEach(node => {
+      const active = node.dataset.target === activeCardId;
+      node.classList.toggle('is-active', active);
+      if (active) node.setAttribute('aria-current', 'location');
+      else node.removeAttribute('aria-current');
+    });
+    mapRoot.querySelectorAll('.activity-map-day').forEach(group => {
+      group.classList.toggle('is-active', Boolean(activeCardId && group.dataset.day === document.getElementById(activeCardId)?.dataset.day));
+    });
+    cards.forEach(card => card.classList.toggle('map-target-active', card.id === activeCardId));
+  };
+  cards.forEach(card => {
+    const note = card.querySelector('.quick-note-input');
+    const noteKey = `congreso-next-nota-${card.id}`;
+    note.value = storageGet(noteKey) || '';
+    note.addEventListener('input', () => storageSet(noteKey, note.value));
+  });
+  document.querySelectorAll('.day-reflection-input').forEach(area => {
+    const key = `congreso-next-reflexion-${area.id}`;
+    const saved = storageGet(key);
+    if (saved !== null) area.value = saved;
+    area.addEventListener('input', () => storageSet(key, area.value));
+  });
+  mapNodes.forEach(node => node.addEventListener('click', event => {
+    event.preventDefault();
     currentFilter = 'all';
     search.value = '';
     filterButtons.forEach(button => {
@@ -495,6 +617,13 @@
       button.setAttribute('aria-pressed', String(active));
     });
     applyFilters();
+    const target = document.getElementById(node.dataset.target);
+    if (!target) return;
+    setActiveMapNode(target.id);
+    target.classList.add('map-target-flash');
+    target.scrollIntoView({behavior:'smooth', block:'center'});
+    history.replaceState(null, '', `#${target.id}`);
+    window.setTimeout(() => target.classList.remove('map-target-flash'), 2600);
   }));
   const toggleCard = card => {
     const panel = card.querySelector('.reflection-grid');
@@ -508,7 +637,7 @@
   cards.forEach(card => {
     card.querySelector('.expand-toggle').addEventListener('click', event => { event.stopPropagation(); toggleCard(card); });
     card.addEventListener('click', event => {
-      if (event.target.closest('button,a,input')) return;
+      if (event.target.closest('button,a,input,textarea,label')) return;
       toggleCard(card);
     });
     card.addEventListener('keydown', event => {
@@ -531,6 +660,21 @@
     }), {threshold:.08, rootMargin:'0px 0px -24px 0px'});
     cards.forEach(card => observer.observe(card));
   } else cards.forEach(card => card.classList.add('is-visible'));
+  if ('IntersectionObserver' in window) {
+    const nearCenter = new Set();
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.hidden) nearCenter.add(entry.target);
+        else nearCenter.delete(entry.target);
+      });
+      const candidates = [...nearCenter].filter(card => !card.hidden);
+      if (!candidates.length) return;
+      const center = window.innerHeight / 2;
+      candidates.sort((a,b) => Math.abs(a.getBoundingClientRect().top + a.offsetHeight/2 - center) - Math.abs(b.getBoundingClientRect().top + b.offsetHeight/2 - center));
+      setActiveMapNode(candidates[0].id);
+    }, {threshold:0, rootMargin:'-42% 0px -42% 0px'});
+    cards.forEach(card => activeObserver.observe(card));
+  }
   applyFilters();
 })();
 </script>
