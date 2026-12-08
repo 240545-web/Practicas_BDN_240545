@@ -7148,6 +7148,237 @@
   </div>
 </section>
 
+
+<section id="vistas" class="panel">
+  <span class="scene-label">VISTAS · RESPALDO DB_TEST</span>
+  <h2>VISTAS</h2>
+  <p>Las 25 vistas declaradas en el respaldo de Practica04. Fuentes y columnas se extraen de sus definiciones SQL.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Vista</th><th>Tablas fuente</th><th>Columnas que muestra</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>vw_total_products_by_category</code></td>
+          <td><code>tbc_categories, tbd_products_categories, tb_products</code></td>
+          <td>category_id, category_name, total_products, active_products</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_categorias</code></td>
+          <td><code>tb_logs, tbc_categories</code></td>
+          <td>log_id, category_id, category_name, operation,<br>
+changed_by, operation_description, operation_date, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_categorizacion_productos</code></td>
+          <td><code>tb_logs, tb_products, tbc_categories</code></td>
+          <td>log_id, association_id, product_id, SKU,<br>
+nombre_producto, category_id, category_name, operation,<br>
+changed_by, operation_description, operation_date, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_producto_proveedor</code></td>
+          <td><code>tb_logs, tb_products, tb_users,<br>
+tbd_products_users_providers, tb_people</code></td>
+          <td>log_id, association_id, product_id, SKU,<br>
+nombre_producto, provider_user_id, provider_nickname, provider_email,<br>
+operation, changed_by, operation_description, operation_date,<br>
+roles, roles_activos, origen_roles_activos, cuenta_sesion,<br>
+usuario_plataforma_id, usuario_plataforma, correo_usuario, nombre_usuario,<br>
+relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_productos</code></td>
+          <td><code>tb_logs, tb_products</code></td>
+          <td>id, name, description, inserted_by,<br>
+roles, operation_description, operation_date, roles_activos,<br>
+origen_roles_activos, cuenta_sesion, usuario_plataforma_id, usuario_plataforma,<br>
+correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_buyer_orders</code></td>
+          <td><code>tb_logs, tb_buyer_orders, tb_orders,<br>
+tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_carts</code></td>
+          <td><code>tb_logs, tb_carts, tb_users,<br>
+tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_order_cancellations</code></td>
+          <td><code>tb_logs, tb_order_cancellations, tb_buyer_orders,<br>
+tb_orders, tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_orders</code></td>
+          <td><code>tb_logs, tb_orders, tb_users,<br>
+tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_payment_transaction</code></td>
+          <td><code>tb_logs, tb_payment_transaction, tb_payments,<br>
+tb_orders, tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_payments</code></td>
+          <td><code>tb_logs, tb_payments, tb_orders,<br>
+tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_people</code></td>
+          <td><code>tb_logs, tb_people, tb_users</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_refunds</code></td>
+          <td><code>tb_logs, tb_refunds, tb_payments,<br>
+tb_orders, tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_returns</code></td>
+          <td><code>tb_logs, tb_returns, tb_buyer_orders,<br>
+tb_orders, tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_shipments</code></td>
+          <td><code>tb_logs, tb_shipments, tb_buyer_orders,<br>
+tb_orders, tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tb_user_addresses</code></td>
+          <td><code>tb_logs, tb_user_addresses, tb_users,<br>
+tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tbc_payment_methods_types</code></td>
+          <td><code>tb_logs</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tbd_address_components</code></td>
+          <td><code>tb_logs, tbd_address_components, tb_user_addresses,<br>
+tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tbd_cancellation_items</code></td>
+          <td><code>tb_logs, tbd_cancellation_items, tb_buyer_orders,<br>
+tb_orders, tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tbd_carts_items</code></td>
+          <td><code>tb_logs, tb_carts, tb_users,<br>
+tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tbd_order_items</code></td>
+          <td><code>tb_logs, tbd_order_items, tb_buyer_orders,<br>
+tb_orders, tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tbd_return_items</code></td>
+          <td><code>tb_logs, tbd_return_items, tb_buyer_orders,<br>
+tb_orders, tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tbd_user_payment_methods</code></td>
+          <td><code>tb_logs, tbd_user_payment_methods, tb_users,<br>
+tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_tbd_users_wishlist_products</code></td>
+          <td><code>tb_logs, tb_users, tb_people</code></td>
+          <td>log_id, table_affected, operation, changed_by,<br>
+operation_description, operation_date, status, roles,<br>
+roles_activos, origen_roles_activos, cuenta_sesion, usuario_plataforma_id,<br>
+usuario_plataforma, correo_usuario, nombre_usuario, relacion_usuario</td>
+        </tr>
+        <tr>
+          <td><code>vw_trazabilidad_usuarios</code></td>
+          <td><code>tb_logs, tb_users, tb_people</code></td>
+          <td>nickname, email, inserted_by, roles,<br>
+operation_description, operation_date, roles_activos, origen_roles_activos,<br>
+cuenta_sesion, usuario_plataforma_id, usuario_plataforma, correo_usuario,<br>
+nombre_usuario, relacion_usuario</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 </main>
 <script>
   const cards = [...document.querySelectorAll(".table-card")];
